@@ -1,0 +1,10 @@
+# Uruchomienie: mvn spring-boot:run -Dspring-boot.run.profiles=postgres
+# (wcześniej: docker compose up -d)
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/salon
+    username: salon
+    password: salon
+  jpa:
+    hibernate:
+      ddl-auto: update
