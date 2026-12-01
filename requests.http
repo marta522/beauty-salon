@@ -1,0 +1,61 @@
+### Przykładowe żądania (IntelliJ HTTP Client / VS Code REST Client)
+### Uruchom aplikację: mvn spring-boot:run
+
+### [Osoba A] Dodaj zabieg
+POST http://localhost:8080/api/treatments
+Content-Type: application/json
+
+{
+  "name": "Manicure hybrydowy",
+  "description": "Manicure z lakierem hybrydowym",
+  "durationMinutes": 60,
+  "price": 120.00
+}
+
+### [Osoba A] Lista zabiegów (opcjonalny filtr ?name=)
+GET http://localhost:8080/api/treatments?name=mani
+
+### [Osoba A] Dodaj pracownika (treatmentIds = id zabiegów, które wykonuje)
+POST http://localhost:8080/api/employees
+Content-Type: application/json
+
+{
+  "firstName": "Ewa",
+  "lastName": "Nowak",
+  "email": "ewa.nowak@salon.pl",
+  "treatmentIds": [1]
+}
+
+### [Osoba A] Pracownicy wykonujący dany zabieg
+GET http://localhost:8080/api/employees?treatmentId=1
+
+### [Osoba B] Zarejestruj klientkę
+POST http://localhost:8080/api/clients
+Content-Type: application/json
+
+{
+  "firstName": "Anna",
+  "lastName": "Kowalska",
+  "email": "anna.kowalska@mail.pl",
+  "phone": "+48 600 100 200"
+}
+
+### [Osoba B] Zarezerwuj wizytę (zmień datę na przyszłą!)
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{
+  "clientId": 1,
+  "employeeId": 1,
+  "treatmentId": 1,
+  "startTime": "2030-06-10T10:00:00"
+}
+
+### [Osoba B] Historia wizyt klientki
+GET http://localhost:8080/api/appointments/client/1
+
+### [Osoba B] Anuluj wizytę
+PATCH http://localhost:8080/api/appointments/1/cancel
+
+### [Osoba B] Oznacz wizytę jako zrealizowaną
+PATCH http://localhost:8080/api/appointments/1/complete
