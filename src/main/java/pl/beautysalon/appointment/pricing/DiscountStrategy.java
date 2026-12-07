@@ -3,13 +3,13 @@ package pl.beautysalon.appointment.pricing;
 import java.math.BigDecimal;
 
 /**
- * A single discount rule. To add a new promotion, create a new {@code @Component}
- * implementing this interface - no existing class has to change (Open/Closed Principle).
+ * Pojedyncza reguła rabatowa. Aby dodać nową promocję, wystarczy utworzyć nową klasę
+ * z adnotacją {@code @Component} implementującą ten interfejs, bez zmian w istniejących
+ * klasach (zasada otwarte-zamknięte, Open/Closed Principle).
  */
 public interface DiscountStrategy {
-
     /**
-     * @return discount as a fraction (e.g. 0.10 for 10%), or {@link BigDecimal#ZERO} when not applicable
+     * @return rabat jako ułamek (np. 0.10 dla 10%) albo {@link BigDecimal#ZERO}, gdy rabat nie dotyczy
      */
     BigDecimal discountRate(ClientHistory history);
 }

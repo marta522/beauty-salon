@@ -18,7 +18,16 @@ import pl.beautysalon.employee.Employee;
 import pl.beautysalon.employee.EmployeeLookup;
 import pl.beautysalon.treatment.Treatment;
 import pl.beautysalon.treatment.TreatmentLookup;
-
+/**
+ * Serwis rezerwacji wizyt: rezerwuje, anuluje i realizuje wizyty oraz pilnuje reguł biznesowych
+ * (pracownik wykonuje dany zabieg, termin nie nakłada się na inną wizytę).
+ *
+ * <p>Zasada odwracania zależności (Dependency Inversion Principle): klasa zależy wyłącznie
+ * od abstrakcji ({@link ClientLookup}, {@link EmployeeLookup}, {@link TreatmentLookup},
+ * {@link PriceCalculator}, {@link AppointmentRepository}), a nie od ich konkretnych
+ * implementacji. Dzięki temu w testach jednostkowych można je zastąpić mockami,
+ * a sposób liczenia ceny zmienić bez ingerencji w ten serwis.
+ */
 @Service
 @RequiredArgsConstructor
 @Transactional
