@@ -1,6 +1,7 @@
 package pl.beautysalon.employee;
 
 import java.math.BigDecimal;
+import java.util.Optional;
 import java.util.Set;
 
 import org.junit.jupiter.api.Test;
@@ -10,7 +11,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import pl.beautysalon.common.BusinessRuleException;
 import pl.beautysalon.treatment.Treatment;
-import pl.beautysalon.treatment.TreatmentService;
+import pl.beautysalon.treatment.TreatmentLookup;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -24,7 +25,7 @@ class DefaultEmployeeServiceTest {
     private EmployeeRepository employeeRepository;
 
     @Mock
-    private TreatmentService treatmentService;
+    private TreatmentLookup treatmentLookup;
 
     @InjectMocks
     private DefaultEmployeeService employeeService;
@@ -40,7 +41,7 @@ class DefaultEmployeeServiceTest {
         EmployeeRequest request = new EmployeeRequest("Ewa", "Nowak", "ewa@salon.pl", Set.of(1L));
 
         when(employeeRepository.existsByEmailIgnoreCase("ewa@salon.pl")).thenReturn(false);
-        when(treatmentService.getEntity(1L)).thenReturn(manicure);
+        when(treatmentLookup.getEntity(1L)).thenReturn(manicure);
         when(employeeRepository.save(any(Employee.class))).thenAnswer(invocation -> {
             Employee saved = invocation.getArgument(0);
             saved.setId(10L);
@@ -60,6 +61,19 @@ class DefaultEmployeeServiceTest {
         when(employeeRepository.existsByEmailIgnoreCase("ewa@salon.pl")).thenReturn(true);
 
         assertThatThrownBy(() -> employeeService.create(request))
+                .isInstanceOf(BusinessRuleException.class)
+                .hasMessageContaining("ewa@salon.pl");
+    }
+
+    @Test
+    void shouldThrowExceptionWhenUpdatedEmailBelongsToAnotherEmployee() {
+        Employee existing = new Employee();
+        existing.setId(5L);
+        EmployeeRequest request = new EmployeeRequest("Ewa", "Nowak", "ewa@salon.pl", Set.of(1L));
+        when(employeeRepository.findById(5L)).thenReturn(Optional.of(existing));
+        when(employeeRepository.existsByEmailIgnoreCaseAndIdNot("ewa@salon.pl", 5L)).thenReturn(true);
+
+        assertThatThrownBy(() -> employeeService.update(5L, request))
                 .isInstanceOf(BusinessRuleException.class)
                 .hasMessageContaining("ewa@salon.pl");
     }
