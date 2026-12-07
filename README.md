@@ -33,14 +33,11 @@ Gotowe przykładowe żądania znajdują się w pliku [`requests.http`](requests.
 | Pakiety | `treatment`, `employee` | `client`, `appointment`, `appointment.pricing` |
 | Encje (schemat danych) | `Treatment`, `Employee` (+ tabela łącząca `employee_treatments`) | `Client`, `Appointment` |
 | Funkcjonalność REST API | CRUD zabiegów i pracowników, filtrowanie (`?name=`, `?treatmentId=`) | rejestracja klientek, rezerwacja wizyt, anulowanie i realizacja, historia klientki |
-| Test jednostkowy | `DefaultTreatmentServiceTest` | `DefaultAppointmentServiceTest`, `DiscountPriceCalculatorTest` |
-| Test integracyjny | `TreatmentControllerIntegrationTest` | `AppointmentControllerIntegrationTest` |
+| Test jednostkowy | `DefaultTreatmentServiceTest`, `DefaultEmployeeServiceTest` | `DefaultAppointmentServiceTest`, `DiscountPriceCalculatorTest`, `DefaultClientServiceTest` |
+| Test integracyjny | `TreatmentControllerIntegrationTest`, `EmployeeControllerIntegrationTest` | `AppointmentControllerIntegrationTest`, `ClientControllerIntegrationTest` |
 
 Jedyna zależność między modułami to klucze obce `Appointment → Treatment/Employee`. Moduł B korzysta z modułu A wyłącznie
-przez interfejsy `TreatmentService` i `EmployeeService`.
-
-> Uwaga: przed oddaniem ustalcie, kto dokładnie bierze który pakiet, i zadbajcie, żeby w historii Git
-> każda osoba miała własne commity w swoich pakietach.
+przez wąskie interfejsy `TreatmentLookup`, `EmployeeLookup` i `ClientLookup`, a nie przez serwisy wystawiane przez REST.
 
 ## Architektura
 
@@ -70,16 +67,18 @@ błędy walidacji -> 400).
 | **S**: jedna odpowiedzialność | Kontroler tylko obsługuje HTTP, serwis ma logikę, repozytorium dostęp do danych. Wyliczanie ceny wydzielone do `DiscountPriceCalculator`. Obsługa błędów w `GlobalExceptionHandler`. |
 | **O**: otwarte na rozszerzenia, zamknięte na modyfikacje | `DiscountStrategy` (`FirstVisitDiscount`, `LoyaltyDiscount`). Nowa promocja to nowa klasa z `@Component`, bez zmian w `DefaultAppointmentService` ani `DiscountPriceCalculator`. |
 | **L**: podstawialność Liskov | Każda implementacja `DiscountStrategy` zwraca ułamek 0..1 (lub 0), więc kalkulator działa tak samo z dowolną z nich (`DiscountPriceCalculatorTest`). |
-| **I**: segregacja interfejsów | Małe, wyspecjalizowane interfejsy: `PriceCalculator`, `DiscountStrategy`, osobne `TreatmentService`, `EmployeeService`, `ClientService`, `AppointmentService`. |
-| **D**: odwracanie zależności | `DefaultAppointmentService` zależy od interfejsów (`ClientService`, `EmployeeService`, `TreatmentService`, `PriceCalculator`), a nie od implementacji, dlatego w testach można je podmienić na mocki. |
+| **I**: segregacja interfejsów | Małe, wyspecjalizowane interfejsy: `PriceCalculator`, `DiscountStrategy`, osobne `TreatmentService`, `EmployeeService`, `ClientService`, `AppointmentService`. Serwisy REST nie wystawiają encji JPA: dostęp do encji dla innych modułów jest w wąskich interfejsach `TreatmentLookup`, `EmployeeLookup`, `ClientLookup` (jedna metoda `getEntity`). |
+| **D**: odwracanie zależności | `DefaultAppointmentService` zależy od interfejsów (`ClientLookup`, `EmployeeLookup`, `TreatmentLookup`, `PriceCalculator`), a nie od implementacji, dlatego w testach można je podmienić na mocki. |
 
 ## Testy
 
 - **Jednostkowe** (JUnit 5 + Mockito): logika serwisów bez bazy danych, np. odrzucenie nakładającej się wizyty
-  (`DefaultAppointmentServiceTest`), duplikat nazwy zabiegu (`DefaultTreatmentServiceTest`), rabaty (`DiscountPriceCalculatorTest`).
+  (`DefaultAppointmentServiceTest`), duplikat nazwy zabiegu (`DefaultTreatmentServiceTest`), duplikat e-maila klientki (`DefaultClientServiceTest`),
+  rabaty (`DiscountPriceCalculatorTest`).
 - **Integracyjne** (`@SpringBootTest` + MockMvc + H2): pełna ścieżka Controller -> Service -> Repository -> baza,
   np. `POST /api/appointments` z rabatem 10% i konfliktem terminów (`AppointmentControllerIntegrationTest`),
-  `POST` + `GET /api/treatments` (`TreatmentControllerIntegrationTest`). Każdy test działa w transakcji wycofywanej po zakończeniu.
+  `POST` + `GET /api/treatments` (`TreatmentControllerIntegrationTest`), `POST` + `GET /api/employees` z filtrem zabiegu
+  (`EmployeeControllerIntegrationTest`), `POST` + `GET /api/clients` (`ClientControllerIntegrationTest`). Każdy test działa w transakcji wycofywanej po zakończeniu.
 
 ## Workflow Git (do oceny)
 

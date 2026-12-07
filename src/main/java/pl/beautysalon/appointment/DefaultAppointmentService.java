@@ -11,13 +11,13 @@ import lombok.RequiredArgsConstructor;
 import pl.beautysalon.appointment.pricing.ClientHistory;
 import pl.beautysalon.appointment.pricing.PriceCalculator;
 import pl.beautysalon.client.Client;
-import pl.beautysalon.client.ClientService;
+import pl.beautysalon.client.ClientLookup;
 import pl.beautysalon.common.BusinessRuleException;
 import pl.beautysalon.common.ResourceNotFoundException;
 import pl.beautysalon.employee.Employee;
-import pl.beautysalon.employee.EmployeeService;
+import pl.beautysalon.employee.EmployeeLookup;
 import pl.beautysalon.treatment.Treatment;
-import pl.beautysalon.treatment.TreatmentService;
+import pl.beautysalon.treatment.TreatmentLookup;
 
 @Service
 @RequiredArgsConstructor
@@ -27,16 +27,16 @@ public class DefaultAppointmentService implements AppointmentService {
     private static final String RESOURCE_NAME = "Appointment";
 
     private final AppointmentRepository appointmentRepository;
-    private final ClientService clientService;
-    private final EmployeeService employeeService;
-    private final TreatmentService treatmentService;
+    private final ClientLookup clientLookup;
+    private final EmployeeLookup employeeLookup;
+    private final TreatmentLookup treatmentLookup;
     private final PriceCalculator priceCalculator;
 
     @Override
     public AppointmentResponse book(AppointmentRequest request) {
-        Client client = clientService.getEntity(request.clientId());
-        Employee employee = employeeService.getEntity(request.employeeId());
-        Treatment treatment = treatmentService.getEntity(request.treatmentId());
+        Client client = clientLookup.getEntity(request.clientId());
+        Employee employee = employeeLookup.getEntity(request.employeeId());
+        Treatment treatment = treatmentLookup.getEntity(request.treatmentId());
 
         ensureEmployeePerformsTreatment(employee, treatment);
 
@@ -58,7 +58,7 @@ public class DefaultAppointmentService implements AppointmentService {
     @Override
     @Transactional(readOnly = true)
     public List<AppointmentResponse> findByClient(Long clientId) {
-        Client client = clientService.getEntity(clientId);
+        Client client = clientLookup.getEntity(clientId);
         return appointmentRepository.findByClientIdOrderByStartTimeDesc(client.getId()).stream()
                 .map(AppointmentResponse::from)
                 .toList();

@@ -16,9 +16,4 @@ public interface TreatmentService {
     TreatmentResponse update(Long id, TreatmentRequest request);
 
     void delete(Long id);
-
-    /**
-     * Returns the entity for use by other modules (employees, appointments).
-     */
-    Treatment getEntity(Long id);
 }

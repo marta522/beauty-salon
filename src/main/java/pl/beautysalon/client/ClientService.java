@@ -16,6 +16,4 @@ public interface ClientService {
     ClientResponse update(Long id, ClientRequest request);
 
     void delete(Long id);
-
-    Client getEntity(Long id);
 }

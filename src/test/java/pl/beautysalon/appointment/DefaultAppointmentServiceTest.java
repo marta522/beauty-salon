@@ -24,12 +24,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import pl.beautysalon.appointment.pricing.ClientHistory;
 import pl.beautysalon.appointment.pricing.PriceCalculator;
 import pl.beautysalon.client.Client;
-import pl.beautysalon.client.ClientService;
+import pl.beautysalon.client.ClientLookup;
 import pl.beautysalon.common.BusinessRuleException;
 import pl.beautysalon.employee.Employee;
-import pl.beautysalon.employee.EmployeeService;
+import pl.beautysalon.employee.EmployeeLookup;
 import pl.beautysalon.treatment.Treatment;
-import pl.beautysalon.treatment.TreatmentService;
+import pl.beautysalon.treatment.TreatmentLookup;
 
 @ExtendWith(MockitoExtension.class)
 class DefaultAppointmentServiceTest {
@@ -39,11 +39,11 @@ class DefaultAppointmentServiceTest {
     @Mock
     private AppointmentRepository appointmentRepository;
     @Mock
-    private ClientService clientService;
+    private ClientLookup clientLookup;
     @Mock
-    private EmployeeService employeeService;
+    private EmployeeLookup employeeLookup;
     @Mock
-    private TreatmentService treatmentService;
+    private TreatmentLookup treatmentLookup;
     @Mock
     private PriceCalculator priceCalculator;
 
@@ -76,9 +76,9 @@ class DefaultAppointmentServiceTest {
     }
 
     private void stubEntityLookups() {
-        when(clientService.getEntity(1L)).thenReturn(client);
-        when(employeeService.getEntity(2L)).thenReturn(employee);
-        when(treatmentService.getEntity(3L)).thenReturn(treatment);
+        when(clientLookup.getEntity(1L)).thenReturn(client);
+        when(employeeLookup.getEntity(2L)).thenReturn(employee);
+        when(treatmentLookup.getEntity(3L)).thenReturn(treatment);
     }
 
     @Test

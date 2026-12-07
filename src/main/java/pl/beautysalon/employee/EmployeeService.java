@@ -16,6 +16,4 @@ public interface EmployeeService {
     EmployeeResponse update(Long id, EmployeeRequest request);
 
     void delete(Long id);
-
-    Employee getEntity(Long id);
 }
