@@ -10,6 +10,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Encja klienta zapisywana w tabeli {@code clients}. */
 @Entity
 @Table(name = "clients")
 @Getter

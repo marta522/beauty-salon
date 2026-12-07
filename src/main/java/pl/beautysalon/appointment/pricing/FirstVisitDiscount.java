@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import org.springframework.stereotype.Component;
 
 /**
- * 10% off for a client who has no booked or completed visits yet.
+ * Przyznaje 10% rabatu klientowi, który nie ma jeszcze żadnej wizyty w historii.
  */
 @Component
 public class FirstVisitDiscount implements DiscountStrategy {

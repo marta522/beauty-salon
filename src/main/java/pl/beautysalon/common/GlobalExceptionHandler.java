@@ -10,6 +10,10 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+/**
+ * Konwertuje wyjątki domenowe i błędy żądania na jednolity format odpowiedzi HTTP.
+ * Dzięki temu kontrolery nie muszą powtarzać obsługi błędów.
+ */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

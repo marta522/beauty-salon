@@ -13,6 +13,10 @@ import pl.beautysalon.common.ResourceNotFoundException;
 import pl.beautysalon.treatment.Treatment;
 import pl.beautysalon.treatment.TreatmentLookup;
 
+/**
+ * Zarządza pracownikami oraz ich powiązaniem z zabiegami, które mogą wykonywać.
+ * Identyfikatory zabiegów są zamieniane na zarządzane encje przed zapisaniem pracownika.
+ */
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -25,6 +29,7 @@ public class DefaultEmployeeService implements EmployeeService, EmployeeLookup {
 
     @Override
     public EmployeeResponse create(EmployeeRequest request) {
+        // E-mail pracownika musi być unikalny niezależnie od wielkości liter.
         if (employeeRepository.existsByEmailIgnoreCase(request.email())) {
             throw new BusinessRuleException("Employee with e-mail '" + request.email() + "' already exists");
         }
@@ -81,6 +86,7 @@ public class DefaultEmployeeService implements EmployeeService, EmployeeLookup {
     private Set<Treatment> resolveTreatments(Set<Long> treatmentIds) {
         Set<Treatment> treatments = new HashSet<>();
         for (Long treatmentId : treatmentIds) {
+            // Nieznane lub usunięte zabiegi zatrzymują operację wyjątkiem zasobu.
             treatments.add(treatmentLookup.getEntity(treatmentId));
         }
         return treatments;
