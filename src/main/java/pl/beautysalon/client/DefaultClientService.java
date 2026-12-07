@@ -12,7 +12,7 @@ import pl.beautysalon.common.ResourceNotFoundException;
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class DefaultClientService implements ClientService {
+public class DefaultClientService implements ClientService, ClientLookup {
 
     private static final String RESOURCE_NAME = "Client";
 

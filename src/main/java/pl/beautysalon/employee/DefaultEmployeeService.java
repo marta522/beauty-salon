@@ -11,17 +11,17 @@ import lombok.RequiredArgsConstructor;
 import pl.beautysalon.common.BusinessRuleException;
 import pl.beautysalon.common.ResourceNotFoundException;
 import pl.beautysalon.treatment.Treatment;
-import pl.beautysalon.treatment.TreatmentService;
+import pl.beautysalon.treatment.TreatmentLookup;
 
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class DefaultEmployeeService implements EmployeeService {
+public class DefaultEmployeeService implements EmployeeService, EmployeeLookup {
 
     private static final String RESOURCE_NAME = "Employee";
 
     private final EmployeeRepository employeeRepository;
-    private final TreatmentService treatmentService;
+    private final TreatmentLookup treatmentLookup;
 
     @Override
     public EmployeeResponse create(EmployeeRequest request) {
@@ -81,7 +81,7 @@ public class DefaultEmployeeService implements EmployeeService {
     private Set<Treatment> resolveTreatments(Set<Long> treatmentIds) {
         Set<Treatment> treatments = new HashSet<>();
         for (Long treatmentId : treatmentIds) {
-            treatments.add(treatmentService.getEntity(treatmentId));
+            treatments.add(treatmentLookup.getEntity(treatmentId));
         }
         return treatments;
     }
