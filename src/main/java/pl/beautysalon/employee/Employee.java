@@ -18,6 +18,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pl.beautysalon.treatment.Treatment;
 
+/** Encja pracownika z relacją wiele-do-wielu do zabiegów, które może wykonywać. */
 @Entity
 @Table(name = "employees")
 @Getter

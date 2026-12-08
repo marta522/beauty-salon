@@ -9,6 +9,10 @@ import lombok.RequiredArgsConstructor;
 import pl.beautysalon.common.BusinessRuleException;
 import pl.beautysalon.common.ResourceNotFoundException;
 
+/**
+ * Zarządza katalogiem zabiegów, ich cenami i czasem trwania.
+ * Nazwa zabiegu jest unikalna bez uwzględniania wielkości liter.
+ */
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -37,6 +41,7 @@ public class DefaultTreatmentService implements TreatmentService, TreatmentLooku
     @Override
     @Transactional(readOnly = true)
     public List<TreatmentResponse> findAll(String nameFragment) {
+        // Pusty fragment oznacza listę wszystkich zabiegów; w przeciwnym razie stosowane jest wyszukiwanie częściowe.
         List<Treatment> treatments = (nameFragment == null || nameFragment.isBlank())
                 ? treatmentRepository.findAll()
                 : treatmentRepository.findByNameContainingIgnoreCase(nameFragment.trim());

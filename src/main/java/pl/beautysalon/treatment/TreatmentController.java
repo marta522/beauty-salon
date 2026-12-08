@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+/** Warstwa HTTP obsługująca katalog zabiegów salonu. */
 @RestController
 @RequestMapping("/api/treatments")
 @RequiredArgsConstructor

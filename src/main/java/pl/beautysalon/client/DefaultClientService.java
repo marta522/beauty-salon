@@ -9,6 +9,10 @@ import lombok.RequiredArgsConstructor;
 import pl.beautysalon.common.BusinessRuleException;
 import pl.beautysalon.common.ResourceNotFoundException;
 
+/**
+ * Zarządza klientami i zapewnia unikalność adresu e-mail w całym cyklu życia rekordu.
+ * Operacje odczytu są jawnie tylko do odczytu, dzięki czemu nie uruchamiają zmian w bazie.
+ */
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -20,6 +24,7 @@ public class DefaultClientService implements ClientService, ClientLookup {
 
     @Override
     public ClientResponse register(ClientRequest request) {
+        // Sprawdzamy e-mail bez uwzględniania wielkości liter, aby nie dopuścić duplikatów.
         if (clientRepository.existsByEmailIgnoreCase(request.email())) {
             throw new BusinessRuleException("Client with e-mail '" + request.email() + "' already exists");
         }

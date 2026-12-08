@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import org.springframework.stereotype.Component;
 
 /**
- * 15% off for a regular client with at least five completed visits.
+ * Przyznaje 15% rabatu klientowi, który ukończył co najmniej pięć wizyt.
  */
 @Component
 public class LoyaltyDiscount implements DiscountStrategy {

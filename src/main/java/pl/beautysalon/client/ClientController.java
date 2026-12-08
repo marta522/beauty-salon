@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+/** Warstwa HTTP obsługująca operacje CRUD na klientach. */
 @RestController
 @RequestMapping("/api/clients")
 @RequiredArgsConstructor

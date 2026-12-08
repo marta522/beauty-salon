@@ -21,6 +21,10 @@ import pl.beautysalon.client.Client;
 import pl.beautysalon.employee.Employee;
 import pl.beautysalon.treatment.Treatment;
 
+/**
+ * Encja rezerwacji łącząca klienta, pracownika i zabieg w określonym przedziale czasu.
+ * Nowa wizyta rozpoczyna się ze statusem zaplanowanym.
+ */
 @Entity
 @Table(name = "appointments")
 @Getter

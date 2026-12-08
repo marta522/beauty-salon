@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Encja zabiegu zawierająca jego cenę bazową i przewidywany czas trwania. */
 @Entity
 @Table(name = "treatments")
 @Getter

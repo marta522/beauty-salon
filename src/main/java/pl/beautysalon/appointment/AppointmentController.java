@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+/** Warstwa HTTP rezerwacji wizyt oraz zmiany ich statusu. */
 @RestController
 @RequestMapping("/api/appointments")
 @RequiredArgsConstructor
